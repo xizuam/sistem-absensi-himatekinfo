@@ -10,7 +10,7 @@ const { buatWorkbook } = require('./excel');
 const router = express.Router();
 router.use(requireRole('super_admin'));
 
-const DIVISI = ['Inroh', 'Kesekretariatan', 'Ristek', 'SBM', 'Kominfo'];
+const DIVISI = ['Inroh', 'Kesekretariatan', 'Ristek', 'SBM', 'Kominfo', 'Anggota Muda'];
 const SKALA = ['Internal', 'Regional', 'Nasional'];
 const STATUS_HADIR = ['Hadir', 'Izin', 'Alpa'];
 

@@ -247,7 +247,7 @@ function tocEntry(label, pageStr, { bold = false, indent = 0 } = {}) {
       children: [run('KATA PENGANTAR', { bold: true, size: 28 })],
     }),
     pBody('Puji syukur ke hadirat Tuhan Yang Maha Esa atas rahmat dan karunia-Nya sehingga penulis dapat menyelesaikan laporan tugas proyek kelompok mata kuliah Sistem Informasi dengan judul "Perancangan Data Warehouse dan Klasifikasi Kinerja Anggota Himpunan Mahasiswa dalam Kepanitiaan Berbasis Web (Node.js, Express, dan MySQL Docker)".'),
-    pBody('Laporan ini mendokumentasikan secara lengkap proses perancangan dan implementasi sistem informasi evaluasi kepanitiaan Himpunan Mahasiswa (HIMA) yang mencakup basis data operasional (OLTP) untuk pengelolaan anggota, lima divisi HIMA, acara umum maupun acara divisi, serta sesi absensi berkode; perancangan arsitektur skema bintang (Star Schema) pada basis data MySQL 8.4 di dalam container Docker dw_hima_kepanitiaan; proses Extract, Transform, Load (ETL) otomatis dengan klasifikasi kinerja berbasis aturan kehadiran khusus acara umum; hingga penyajian aplikasi web multi-peran (Super Admin, Ketua Divisi, dan Anggota) menggunakan Node.js, Express.js, Bootstrap 5, dan Chart.js.'),
+    pBody('Laporan ini mendokumentasikan secara lengkap proses perancangan dan implementasi sistem informasi evaluasi kepanitiaan Himpunan Mahasiswa (HIMA) yang mencakup basis data operasional (OLTP) untuk pengelolaan anggota, enam divisi HIMA, acara umum maupun acara divisi, serta sesi absensi berkode; perancangan arsitektur skema bintang (Star Schema) pada basis data MySQL 8.4 di dalam container Docker dw_hima_kepanitiaan; proses Extract, Transform, Load (ETL) otomatis dengan klasifikasi kinerja berbasis aturan kehadiran khusus acara umum; hingga penyajian aplikasi web multi-peran (Super Admin, Ketua Divisi, dan Anggota) menggunakan Node.js, Express.js, Bootstrap 5, dan Chart.js.'),
     pBody('Oleh karena itu, penulis ingin mengucapkan terima kasih yang sebesar-besarnya kepada:', { indent: false }),
     pListItem('1. ', 'Ibu Nurul Kamilah, S.Kom., M.Kom., ', 'selaku Dosen Pengampu mata kuliah Sistem Informasi yang telah memberikan dasar-dasar ilmu, arahan teoritis, dan bimbingan selama penyusunan proyek ini.'),
     pListItem('2. ', '', 'Semua pihak serta rekan-rekan satu kelompok yang telah berkontribusi aktif dalam perancangan, pengujian, dan penyusunan laporan ini.'),
@@ -307,7 +307,7 @@ function tocEntry(label, pageStr, { bold = false, indent = 0 } = {}) {
     // ---------- BAB I PENDAHULUAN ----------
     ...pBab('BAB I', 'PENDAHULUAN', true),
     pSub('1.1. Latar Belakang'),
-    pBody('Penyelenggaraan program kerja dan kegiatan kepanitiaan di Himpunan Mahasiswa (HIMA) seperti Seminar Nasional, Latihan Kepemimpinan Mahasiswa (LKM), Workshop Pengembangan Web, HDMI, Dies Natalis, hingga kegiatan kecil per divisi menghasilkan data kehadiran dan keaktifan anggota yang terus bertambah setiap semester. Anggota HIMA terbagi ke dalam lima divisi operasional—yaitu Inroh, Kesekretariatan, Ristek, SBM, dan Kominfo—serta ditugaskan ke berbagai sie kepanitiaan pada setiap acara. Pencatatan absensi yang selama ini dilakukan secara manual pada lembar kertas atau spreadsheet terpisah menyulitkan Badan Pengurus Harian (BPH) HIMA dalam memantau rekam jejak kinerja anggota lintas periode serta rawan terjadi praktik titip absen.'),
+    pBody('Penyelenggaraan program kerja dan kegiatan kepanitiaan di Himpunan Mahasiswa (HIMA) seperti Seminar Nasional, Latihan Kepemimpinan Mahasiswa (LKM), Workshop Pengembangan Web, HDMI, Dies Natalis, hingga kegiatan kecil per divisi menghasilkan data kehadiran dan keaktifan anggota yang terus bertambah setiap semester. Anggota HIMA terbagi ke dalam enam divisi operasional—yaitu Inroh, Kesekretariatan, Ristek, SBM, Kominfo, dan Anggota Muda—serta ditugaskan ke berbagai sie kepanitiaan pada setiap acara. Pencatatan absensi yang selama ini dilakukan secara manual pada lembar kertas atau spreadsheet terpisah menyulitkan Badan Pengurus Harian (BPH) HIMA dalam memantau rekam jejak kinerja anggota lintas periode serta rawan terjadi praktik titip absen.'),
     pBody('Untuk mengatasi keterbatasan tersebut, diperlukan sistem informasi terintegrasi yang menggabungkan pencatatan absensi operasional (OLTP) dengan pembangunan Data Warehouse berarsitektur Skema Bintang (Star Schema) pada basis data relasional MySQL 8.4 yang dijalankan di dalam lingkungan container Docker (dw_hima_kepanitiaan). Melalui mekanisme Extract, Transform, Load (ETL) otomatis yang dibangun langsung pada lapisan server Node.js, setiap perubahan sesi absensi yang telah ditutup langsung diagregasikan ke dalam lima tabel dimensi dan satu tabel fakta secara real-time tanpa proses impor manual berulang.'),
     pBody('Selain merekapitulasi data historis, pengurus inti HIMA membutuhkan mekanisme klasifikasi kinerja yang transparan, objektif, dan mudah dipahami tanpa ketergantungan pada model probabilistik yang sulit dijelaskan kepada anggota. Oleh karena itu, sistem menerapkan klasifikasi kinerja berbasis aturan (rule-based classification) yang menghitung skor terbobot dari persentase kehadiran rapat koordinasi dan kehadiran hari-H khusus pada Acara HIMA (Umum) ke dalam tiga kategori tegas—Sangat Baik, Cukup, dan Perlu Pembinaan—dengan bobot serta ambang batas yang dapat dikonfigurasi oleh Super Admin. Sementara itu, kegiatan kecil per divisi yang dibuat oleh Ketua Divisi tetap dapat membuka absensi bagi seluruh anggota HIMA dan terekam persentase kehadirannya tanpa memengaruhi skor klasifikasi acara besar HIMA.'),
 
@@ -321,7 +321,7 @@ function tocEntry(label, pageStr, { bold = false, indent = 0 } = {}) {
     pBody('Proyek ini bertujuan untuk merancang dan membangun sistem informasi Data Warehouse serta klasifikasi kinerja anggota HIMA dalam kepanitiaan berbasis web (Node.js, Express.js, dan MySQL 8.4 Docker) yang mampu mengelola absensi sesi berkode lintas tiga peran (Super Admin, Ketua Divisi, dan Anggota), memetakan kinerja anggota pada Acara HIMA (Umum) secara objektif ke dalam kategori Sangat Baik, Cukup, dan Perlu Pembinaan, serta menyajikan dasbor analitik eksekutif dan ekspor laporan Excel sebagai dasar pertimbangan kaderisasi.'),
 
     pSub('1.4. Manfaat Penelitian'),
-    pListItem('1) ', 'Bagi Super Admin / BPH HIMA: ', 'Memperoleh dasbor analitik lintas periode dan lintas sie secara real-time, menunjuk Ketua untuk lima divisi HIMA, mengawasi absensi kegiatan umum maupun kegiatan divisi, mengatur ambang klasifikasi kinerja, serta mengunduh rekap Excel rapi dalam satu klik.'),
+    pListItem('1) ', 'Bagi Super Admin / BPH HIMA: ', 'Memperoleh dasbor analitik lintas periode dan lintas sie secara real-time, menunjuk Ketua untuk enam divisi HIMA, mengawasi absensi kegiatan umum maupun kegiatan divisi, mengatur ambang klasifikasi kinerja, serta mengunduh rekap Excel rapi dalam satu klik.'),
     pListItem('2) ', 'Bagi Ketua Divisi: ', 'Memiliki panel mandiri untuk membuat kegiatan khusus divisinya (dengan peserta otomatis seluruh anggota HIMA atau khusus divisinya), membuka/menutup sesi absensi berkode, dan memantau kehadiran peserta secara tertib.'),
     pListItem('3) ', 'Bagi Anggota HIMA & Pengembangan Akademik: ', 'Memudahkan anggota melakukan absensi mandiri menggunakan NIM dan kode sesi serta memantau rekap kinerja pribadinya secara transparan; sekaligus menjadi referensi implementasi terpadu OLTP, ETL, Star Schema Data Warehouse, RBAC, dan containerisasi Docker MySQL 8.4.'),
 
@@ -329,7 +329,7 @@ function tocEntry(label, pageStr, { bold = false, indent = 0 } = {}) {
     makeTable(
       ['Komponen Sistem', 'Teknologi / Spesifikasi', 'Peran Utama dalam Proyek'],
       [
-        ['Basis Data Operasional (OLTP)', 'MySQL 8.4 (8 Tabel Operasional)', 'Menyimpan akun pengguna (3 peran), 5 divisi HIMA, kegiatan umum/divisi, susunan panitia, sesi absensi berkode, presensi, dan aturan klasifikasi.'],
+        ['Basis Data Operasional (OLTP)', 'MySQL 8.4 (8 Tabel Operasional)', 'Menyimpan akun pengguna (3 peran), 6 divisi HIMA, kegiatan umum/divisi, susunan panitia, sesi absensi berkode, presensi, dan aturan klasifikasi.'],
         ['Arsitektur Data Warehouse', 'Star Schema (5 Tabel Dimensi + 1 Tabel Fakta)', 'Menyimpan data agregat kehadiran rapat, hari-H, skor kinerja, dan kelas kinerja untuk kebutuhan analitik dasbor.'],
         ['Mesin ETL & Klasifikasi', 'Node.js (src/etl.js & src/klasifikasi.js)', 'Menjalankan ETL otomatis dalam transaksi atomik dan menghitung klasifikasi berbasis aturan khusus Acara HIMA (Umum).'],
         ['Infrastruktur Database', 'Docker Engine + image mysql:8.4 (Port 3307:3306)', 'Menjalankan container dw_hima_kepanitiaan dengan volume permanen mysqldata84_hima agar lingkungan seragam.'],
@@ -375,12 +375,12 @@ function tocEntry(label, pageStr, { bold = false, indent = 0 } = {}) {
     // ---------- BAB III ANALISIS SISTEM, DATA WAREHOUSE, & ATURAN KLASIFIKASI ----------
     ...pBab('BAB III', 'ANALISIS SISTEM, DATA WAREHOUSE, DAN ATURAN KLASIFIKASI', true),
     pSub('3.1. Analisis Data Operasional dan Struktur Organisasi HIMA'),
-    pBody('Berdasarkan struktur kepengurusan HIMA yang diterapkan pada sistem, seluruh anggota dikelompokkan ke dalam lima divisi tetap—yaitu Inroh, Kesekretariatan, Ristek, SBM, dan Kominfo—dengan identitas login menggunakan Nomor Induk Mahasiswa (NIM) berformat 12 digit (contoh: 231106040001 hingga 251106040006). Pada pelaksanaan acara kepanitiaan, anggota ditugaskan ke dalam enam sie kepanitiaan (Sie Acara, Sie Humas, Sie PDD, Sie Perlengkapan, Sie Konsumsi, dan Sie Dana Usaha) dan lima tingkatan jabatan (Koordinator Sie hingga Staf Anggota).'),
+    pBody('Berdasarkan struktur kepengurusan HIMA yang diterapkan pada sistem, seluruh anggota dikelompokkan ke dalam enam divisi tetap—yaitu Inroh, Kesekretariatan, Ristek, SBM, Kominfo, dan Anggota Muda—dengan identitas login menggunakan Nomor Induk Mahasiswa (NIM) berformat 12 digit (contoh: 231106040001 hingga 251106040006). Pada pelaksanaan acara kepanitiaan, anggota ditugaskan ke dalam enam sie kepanitiaan (Sie Acara, Sie Humas, Sie PDD, Sie Perlengkapan, Sie Konsumsi, dan Sie Dana Usaha) dan lima tingkatan jabatan (Koordinator Sie hingga Staf Anggota).'),
     pBody('Hasil inspeksi basis data aktif dw_hima_kepanitiaan setelah inisialisasi dan pengujian operasional ditunjukkan pada tabel berikut:'),
     makeTable(
       ['Karakteristik / Metrik Sistem', 'Nilai Aktual di Basis Data', 'Keterangan Teknis'],
       [
-        ['Jumlah Akun Pengguna', '1 Super Admin | 18 Anggota (2 Ketua Divisi)', 'Tersebar pada 5 Divisi: Inroh (6), Kesekretariatan (3), Kominfo (3), Ristek (3), SBM (3).'],
+        ['Jumlah Akun Pengguna', '1 Super Admin | 18 Anggota (2 Ketua Divisi)', 'Tersebar pada 6 Divisi: Inroh, Kesekretariatan, Kominfo, Ristek, SBM, dan Anggota Muda.'],
         ['Cakupan Kegiatan HIMA', '6 Kegiatan (5 Umum + 1 Kegiatan Divisi)', 'Umum: Seminar Nasional TI 2025, LKM 2025, Workshop Web 2026, HDMI, Dies Natalis 2026; Divisi Ristek: ngopy.'],
         ['Sesi Absensi & Presensi', '15 Sesi (13 Ditutup, 2 Dibuka) | 203 Presensi', 'Rincian presensi: 135 Hadir, 32 Izin, dan 36 Alpa (termasuk Alpa otomatis saat sesi ditutup).'],
         ['Baris Fakta Data Warehouse', '82 Baris fact_kinerja_kepanitiaan', 'Terbentuk otomatis dari relasi panitia × kegiatan melalui proses ETL src/etl.js.'],
@@ -434,7 +434,7 @@ function tocEntry(label, pageStr, { bold = false, indent = 0 } = {}) {
       ['Fitur / Kewenangan Sistem', 'Super Admin (/admin)', 'Ketua Divisi (/ketua)', 'Anggota (/anggota)'],
       [
         ['Dasbor Eksekutif DW & Ekspor Excel (.xlsx)', 'Penuh (Semua Lingkup)', 'Tidak', 'Tidak'],
-        ['Menunjuk / Mengganti Ketua 5 Divisi', 'Penuh', 'Tidak', 'Tidak'],
+        ['Menunjuk / Mengganti Ketua 6 Divisi', 'Penuh', 'Tidak', 'Tidak'],
         ['Kelola Data Anggota & Reset Password', 'Penuh', 'Tidak', 'Ganti Password Sendiri'],
         ['Mengubah Aturan & Ambang Klasifikasi', 'Penuh (Auto-ETL)', 'Tidak', 'Tidak'],
         ['Buat Acara, Panitia & Buka/Tutup Sesi Absen', 'Semua Acara (Umum & Divisi)', 'Khusus Acara Divisinya', 'Tidak'],
@@ -509,7 +509,7 @@ function tocEntry(label, pageStr, { bold = false, indent = 0 } = {}) {
       [
         ['/login (login.html)', 'Semua Pengguna', 'Autentikasi NIM dan password (hash scrypt), proteksi brute-force, efek shake saat gagal, dan pengalihan otomatis sesuai peran.'],
         ['/admin — Dasbor Eksekutif', 'Super Admin', 'Kartu KPI animasi count-up, filter Lingkup/Periode/Kegiatan, grafik Chart.js per Sie & Tren Periode, tabel Rekap Kegiatan, Peringkat Anggota (Acara Umum), tombol Perbarui DW, dan Unduh Excel (.xlsx) 8 sheet.'],
-        ['/admin — Acara, Ketua Divisi, Anggota & Aturan', 'Super Admin', 'CRUD acara umum & divisi, menunjuk Ketua 5 Divisi, kelola 18+ akun anggota, buka/tutup sesi absen berkode, koreksi presensi, dan konfigurasi bobot/ambang klasifikasi.'],
+        ['/admin — Acara, Ketua Divisi, Anggota & Aturan', 'Super Admin', 'CRUD acara umum & divisi, menunjuk Ketua 6 Divisi, kelola 18+ akun anggota, buka/tutup sesi absen berkode, koreksi presensi, dan konfigurasi bobot/ambang klasifikasi.'],
         ['/ketua (ketua.html)', 'Ketua Divisi', 'Membuat/mengelola acara khusus divisinya (default peserta: Semua Anggota HIMA), membuka sesi absen berkode 6 karakter, koreksi presensi divisinya, serta tab Absensi Saya.'],
         ['/anggota (anggota.html)', 'Anggota HIMA', 'Menampilkan sesi absensi yang sedang dibuka dengan indikator live dot, form input kode absen 6 karakter (Catat Hadir), rekap kepanitiaan & status klasifikasi anti-ambigu, serta riwayat presensi.'],
       ],

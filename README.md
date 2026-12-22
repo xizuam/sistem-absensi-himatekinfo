@@ -4,7 +4,7 @@ Aplikasi web berbasis **Node.js (Express)** dan **MySQL 8.4** dengan tiga peran 
 
 ## Hak Akses 3 Peran
 - **Super Admin (`admin`):**
-  - Menunjuk/mengganti **Ketua Divisi** pada 5 divisi (**Inroh**, **Kesekretariatan**, **Ristek**, **SBM**, **Kominfo**).
+  - Menunjuk/mengganti **Ketua Divisi** pada 6 divisi (**Inroh**, **Kesekretariatan**, **Ristek**, **SBM**, **Kominfo**, **Anggota Muda**).
   - Mengelola anggota, seluruh acara (Acara HIMA Umum & kegiatan divisi), sesi absensi, koreksi presensi, aturan klasifikasi, Dasbor Eksekutif DW, dan ekspor Excel (`.xlsx`) 8 sheet.
 - **Ketua Divisi (login NIM sendiri):**
   - Membuat & mengelola acara khusus divisinya (default peserta: seluruh anggota HIMA), membuka/menutup sesi absensi berkode, koreksi presensi divisinya, serta absen mandiri di tab *Absensi Saya*.

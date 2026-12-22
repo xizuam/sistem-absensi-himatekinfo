@@ -40,9 +40,9 @@ const ANGGOTA_DEMO = [
   ['251106040001', 'Taufik Hakim', 2025, 'Ristek'],
   ['251106040002', 'Vina Safitri', 2025, 'Kominfo'],
   ['251106040003', 'Wahyu Prasetyo', 2025, 'SBM'],
-  ['251106040004', 'Zahra Utami', 2025, 'Inroh'],
-  ['251106040005', 'Bayu Wijaya', 2025, 'Kesekretariatan'],
-  ['251106040006', 'Intan Permata', 2025, 'Kominfo'],
+  ['251106040004', 'Zahra Utami', 2025, 'Anggota Muda'],
+  ['251106040005', 'Bayu Wijaya', 2025, 'Anggota Muda'],
+  ['251106040006', 'Intan Permata', 2025, 'Anggota Muda'],
 ];
 
 const KEGIATAN_DEMO = [
