@@ -40,7 +40,7 @@ router.get('/referensi', handle(async (req, res) => {
   const [anggota] = await pool.query(`
     SELECT pengguna_id, nim, nama_lengkap, angkatan, bidang_hima, peran
     FROM pengguna WHERE aktif = 1 AND peran IN ('anggota', 'ketua_divisi')
-    ORDER BY (bidang_hima = ?) DESC, nama_lengkap`, [u.bidang_hima]);
+    ORDER BY (bidang_hima = ?) DESC, CAST(LEFT(nim, 2) AS UNSIGNED) ASC, CAST(RIGHT(nim, 2) AS UNSIGNED) ASC, nim ASC`, [u.bidang_hima]);
   res.json({ user: u, divisi: u.bidang_hima, sie, jabatan, skala: SKALA, anggota });
 }));
 

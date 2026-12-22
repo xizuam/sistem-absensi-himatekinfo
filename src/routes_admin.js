@@ -125,7 +125,7 @@ router.get('/ketua-divisi', handle(async (req, res) => {
     SELECT pengguna_id, nim, nama_lengkap, angkatan, bidang_hima, peran, aktif
     FROM pengguna
     WHERE peran IN ('anggota', 'ketua_divisi')
-    ORDER BY nama_lengkap`);
+    ORDER BY CAST(LEFT(nim, 2) AS UNSIGNED) ASC, CAST(RIGHT(nim, 2) AS UNSIGNED) ASC, nim ASC`);
   const [counts] = await pool.query(`
     SELECT divisi, COUNT(*) AS jumlah_acara,
            SUM((SELECT COUNT(*) FROM sesi_absensi s WHERE s.kegiatan_id = k.kegiatan_id AND s.status = 'Dibuka')) AS sesi_dibuka
@@ -196,7 +196,8 @@ router.get('/anggota', handle(async (req, res) => {
   if (q) { cari = 'AND (u.nim LIKE ? OR u.nama_lengkap LIKE ? OR u.bidang_hima LIKE ?)'; args.push(`%${q}%`, `%${q}%`, `%${q}%`); }
   const [rows] = await pool.execute(`SELECT u.pengguna_id, u.nim, u.nama_lengkap, u.angkatan, u.bidang_hima, u.peran, u.aktif,
       (SELECT COUNT(*) FROM panitia_kegiatan pk WHERE pk.pengguna_id = u.pengguna_id) AS jumlah_kepanitiaan
-    FROM pengguna u WHERE u.peran IN ('anggota', 'ketua_divisi') ${cari} ORDER BY u.nama_lengkap`, args);
+    FROM pengguna u WHERE u.peran IN ('anggota', 'ketua_divisi') ${cari}
+    ORDER BY CAST(LEFT(u.nim, 2) AS UNSIGNED) ASC, CAST(RIGHT(u.nim, 2) AS UNSIGNED) ASC, u.nim ASC`, args);
   res.json(rows);
 }));
 

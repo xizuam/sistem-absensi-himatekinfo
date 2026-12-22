@@ -104,7 +104,7 @@ async function buatWorkbook() {
       JOIN pengguna u ON u.pengguna_id = pr.pengguna_id
       ORDER BY s.tanggal_sesi DESC, s.sesi_id DESC, u.nama_lengkap
     `),
-    pool.query('SELECT anggota_key, nim, nama_lengkap, angkatan, bidang_hima FROM dim_anggota_hima ORDER BY nama_lengkap'),
+    pool.query('SELECT anggota_key, nim, nama_lengkap, angkatan, bidang_hima FROM dim_anggota_hima ORDER BY CAST(LEFT(nim, 2) AS UNSIGNED) ASC, CAST(RIGHT(nim, 2) AS UNSIGNED) ASC, nim ASC'),
     pool.query("SELECT kegiatan_key, kode_kegiatan, nama_kegiatan, COALESCE(divisi, 'Acara HIMA') AS lingkup, skala_acara, tanggal_acara FROM dim_kegiatan ORDER BY tanggal_acara DESC"),
     pool.query('SELECT sie_key, kode_sie, nama_sie, fokus_tugas FROM dim_sie_kepanitiaan ORDER BY sie_key'),
     pool.query('SELECT jabatan_key, nama_jabatan, level_tanggung_jawab FROM dim_jabatan_panitia ORDER BY level_tanggung_jawab DESC'),
