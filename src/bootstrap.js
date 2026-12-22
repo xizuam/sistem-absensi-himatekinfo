@@ -37,9 +37,9 @@ const ANGGOTA_DEMO = [
   ['241106040004', 'Putri Puspita', 2024, 'SBM'],
   ['241106040005', 'Rizky Ramadhan', 2024, 'Inroh'],
   ['241106040006', 'Sari Wulandari', 2024, 'Kesekretariatan'],
-  ['251106040001', 'Taufik Hakim', 2025, 'Ristek'],
-  ['251106040002', 'Vina Safitri', 2025, 'Kominfo'],
-  ['251106040003', 'Wahyu Prasetyo', 2025, 'SBM'],
+  ['251106040001', 'Taufik Hakim', 2025, 'Anggota Muda'],
+  ['251106040002', 'Vina Safitri', 2025, 'Anggota Muda'],
+  ['251106040003', 'Wahyu Prasetyo', 2025, 'Anggota Muda'],
   ['251106040004', 'Zahra Utami', 2025, 'Anggota Muda'],
   ['251106040005', 'Bayu Wijaya', 2025, 'Anggota Muda'],
   ['251106040006', 'Intan Permata', 2025, 'Anggota Muda'],
@@ -59,7 +59,20 @@ async function bootstrapDatabase({ kosong = false, force = false } = {}) {
     if (!force) {
       const [tables] = await conn.query("SHOW TABLES LIKE 'pengguna'");
       if (tables.length > 0) {
-        return { initialized: false };
+        // Migrasi satu kali: seluruh anggota dengan NIM berawalan 25 -> Divisi Anggota Muda.
+        const [sudah] = await conn.query("SELECT nilai FROM pengaturan WHERE kunci = 'migrasi_nim25_am'");
+        if (!sudah.length) {
+          const [upd] = await conn.query(
+            `UPDATE pengguna
+             SET peran = IF(peran = 'ketua_divisi' AND bidang_hima <> 'Anggota Muda', 'anggota', peran),
+                 bidang_hima = 'Anggota Muda'
+             WHERE peran IN ('anggota', 'ketua_divisi') AND nim LIKE '25%'`
+          );
+          await conn.query("INSERT INTO pengaturan (kunci, nilai) VALUES ('migrasi_nim25_am', '1')");
+          console.log(`Migrasi NIM 25* -> Anggota Muda selesai (${upd.affectedRows} anggota diperbarui).`);
+          return { initialized: false, migrated: true };
+        }
+        return { initialized: false, migrated: false };
       }
       console.log('Database kosong terdeteksi — menjalankan inisialisasi skema & data awal secara otomatis...');
     }
@@ -70,7 +83,9 @@ async function bootstrapDatabase({ kosong = false, force = false } = {}) {
 
     await conn.query('INSERT INTO sie (kode_sie, nama_sie, fokus_tugas) VALUES ?', [SIE]);
     await conn.query('INSERT INTO jabatan (nama_jabatan, level_tanggung_jawab) VALUES ?', [JABATAN]);
-    await conn.query('INSERT INTO pengaturan (kunci, nilai) VALUES ?', [Object.entries(PENGATURAN_DEFAULT)]);
+    await conn.query('INSERT INTO pengaturan (kunci, nilai) VALUES ?', [
+      [...Object.entries(PENGATURAN_DEFAULT), ['migrasi_nim25_am', '1']],
+    ]);
 
     const adminPass = process.env.ADMIN_PASSWORD || 'admin123';
     await conn.execute(

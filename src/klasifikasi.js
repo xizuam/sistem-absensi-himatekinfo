@@ -15,7 +15,9 @@ const PENGATURAN_DEFAULT = {
 async function bacaPengaturan(conn = pool) {
   const [rows] = await conn.query('SELECT kunci, nilai FROM pengaturan');
   const out = { ...PENGATURAN_DEFAULT };
-  for (const r of rows) out[r.kunci] = r.nilai;
+  for (const r of rows) {
+    if (Object.prototype.hasOwnProperty.call(out, r.kunci)) out[r.kunci] = r.nilai;
+  }
   return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, Number(v)]));
 }
 

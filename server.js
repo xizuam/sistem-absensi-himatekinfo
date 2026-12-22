@@ -32,9 +32,9 @@ function pastikanSiap() {
       const boot = await bootstrapDatabase({ kosong: process.env.INIT_EMPTY === 'true', force: false });
       if (boot.initialized) {
         console.log(`Database baru diinisialisasi otomatis (${boot.fakta} baris fakta).`);
-      } else if (!process.env.VERCEL) {
+      } else if (boot.migrated || !process.env.VERCEL) {
         const r = await refreshDW();
-        console.log(`ETL awal Star Schema selesai (${r.fakta} baris fakta).`);
+        console.log(`ETL Star Schema selesai (${r.fakta} baris fakta).`);
       }
       return true;
     })().catch((err) => {
