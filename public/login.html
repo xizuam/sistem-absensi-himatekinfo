@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — Sistem Analitik DW &amp; Klasifikasi Kinerja Anggota HIMA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <div class="card login-card" id="cardLogin">
+      <div class="card-header bg-hima text-white text-center">
+        <div class="login-badge">Portal Kepanitiaan HIMA</div>
+        <h1 class="h6 fw-bold mb-1">Sistem Analitik Data Warehouse &amp; Klasifikasi Kinerja Anggota HIMA</h1>
+        <div class="brand-sub">Masuk untuk mengakses dasbor, absensi, dan evaluasi kinerja</div>
+      </div>
+      <div class="card-body p-4">
+        <div id="galatLogin" class="alert alert-danger py-2 small d-none" role="alert"></div>
+        <form id="formLogin">
+          <div class="mb-3">
+            <label for="inpNim" class="form-label small fw-semibold">NIM</label>
+            <input type="text" class="form-control" id="inpNim" autocomplete="username" placeholder="Masukkan NIM" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label for="inpPassword" class="form-label small fw-semibold">Password</label>
+            <input type="password" class="form-control" id="inpPassword" autocomplete="current-password" placeholder="Masukkan password" required>
+          </div>
+          <button type="submit" class="btn btn-hima w-100 fw-semibold py-2" id="btnLogin">Masuk</button>
+        </form>
+
+        <div class="login-roles small text-muted mt-4">
+          <div class="fw-semibold text-dark mb-1">Informasi Hak Akses:</div>
+          <ul class="mb-0 ps-3">
+            <li class="mb-1"><b>Super Admin:</b> menunjuk ketua setiap divisi, mengelola seluruh acara &amp; absensi kegiatan kecil tiap divisi, anggota, aturan klasifikasi, dan dasbor Data Warehouse.</li>
+            <li class="mb-1"><b>Ketua Divisi:</b> membuat &amp; mengelola acara khusus divisinya sendiri, panitia, serta sesi absensi berkode.</li>
+            <li><b>Anggota HIMA:</b> melakukan absensi pada sesi yang dibuka menggunakan kode absen dan melihat rekap kinerja pribadi.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/common.js"></script>
+  <script src="/login.js"></script>
+</body>
+</html>

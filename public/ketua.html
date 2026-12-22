@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel Ketua Divisi — Sistem Analitik DW &amp; Klasifikasi Kinerja HIMA</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-hima shadow-sm">
+    <div class="container-fluid px-lg-4">
+      <span class="navbar-brand fw-semibold">
+        Sistem Analitik DW &amp; Klasifikasi Kinerja Anggota HIMA
+        <small class="d-block brand-sub" id="subBrandKetua">Panel Ketua Divisi</small>
+      </span>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navKetua" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navKetua">
+        <ul class="nav navbar-nav ms-auto me-3" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-acara-div" type="button" role="tab">Acara &amp; Absensi Divisi</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-absen-saya" type="button" role="tab">Absensi Saya</button></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <span class="text-white-50 small d-none d-xl-inline" id="infoKetua"></span>
+          <button type="button" class="btn btn-sm btn-outline-light" data-bs-toggle="modal" data-bs-target="#modalPassword">Password</button>
+          <button type="button" class="btn btn-sm btn-light text-dark fw-semibold" id="btnLogout">Keluar</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container-fluid px-lg-4 py-4">
+    <div id="notifKetua" class="alert d-none py-2 small" role="alert"></div>
+
+    <div class="tab-content">
+      <!-- ==================== 1. ACARA & ABSENSI DIVISI ==================== -->
+      <section class="tab-pane fade show active" id="tab-acara-div" role="tabpanel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h1 class="h4 mb-1" id="judulDivisi">Acara &amp; Absensi Divisi</h1>
+            <p class="text-muted small mb-0">Buat acara/kegiatan kecil khusus divisi Anda, kelola peserta/panitia, dan buka sesi absensi berkode.</p>
+          </div>
+          <button type="button" class="btn btn-sm btn-hima" id="btnTambahAcaraDiv">+ Buat Acara Divisi</button>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-4">
+            <div class="card"><div class="card-body">
+              <h2 class="h6 card-title mb-2">Daftar Acara Divisi <span class="badge bg-secondary fw-normal" id="badgeJmlAcaraDiv">0</span></h2>
+              <div id="daftarAcaraDiv" class="list-group list-group-flush small">
+                <div class="list-group-item px-2 py-2"><div class="skeleton-line mb-2" style="height:12px;width:45%"></div><div class="skeleton-line mb-1" style="height:15px;width:84%"></div><div class="skeleton-line" style="height:11px;width:60%"></div></div>
+                <div class="list-group-item px-2 py-2"><div class="skeleton-line mb-2" style="height:12px;width:38%"></div><div class="skeleton-line mb-1" style="height:15px;width:76%"></div><div class="skeleton-line" style="height:11px;width:54%"></div></div>
+              </div>
+            </div></div>
+          </div>
+
+          <div class="col-lg-8">
+            <div id="placeholderAcaraDiv" class="card"><div class="card-body text-center text-muted py-5 small">
+              Belum ada acara divisi dipilih. Klik <b>+ Buat Acara Divisi</b> untuk membuat kegiatan baru bagi divisi Anda.
+            </div></div>
+
+            <div id="panelDetailAcaraDiv" class="d-none">
+              <div class="card mb-3"><div class="card-body py-3">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                  <div>
+                    <span class="badge bg-secondary me-1" id="detKodeDiv"></span>
+                    <span class="badge bg-primary me-1" id="detDivisiBadge"></span>
+                    <span class="badge bg-info text-dark" id="detSkalaDiv"></span>
+                    <h2 class="h5 mt-1 mb-0" id="detNamaDiv"></h2>
+                    <div class="small text-muted" id="detMetaDiv"></div>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="btnEditAcaraDiv">Edit Acara</button>
+                    <button type="button" class="btn btn-sm btn-outline-danger" id="btnHapusAcaraDiv">Hapus Acara</button>
+                  </div>
+                </div>
+              </div></div>
+
+              <ul class="nav nav-pills mb-3 gap-1" role="tablist">
+                <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#sub-sesi-div" type="button" role="tab">Sesi Absensi &amp; Presensi</button></li>
+                <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#sub-panitia-div" type="button" role="tab">Peserta / Panitia</button></li>
+              </ul>
+
+              <div class="tab-content">
+                <div class="tab-pane fade show active" id="sub-sesi-div" role="tabpanel">
+                  <div class="card mb-3"><div class="card-body">
+                    <h3 class="h6 card-title">Buat Sesi Absensi Baru</h3>
+                    <form id="formSesiDiv" class="row g-2 align-items-end">
+                      <div class="col-md-4">
+                        <label for="sesiNamaDiv" class="form-label small mb-1">Nama Sesi</label>
+                        <input type="text" id="sesiNamaDiv" class="form-control form-control-sm" maxlength="80" placeholder="mis. Rapat Rutin Divisi 1" required>
+                      </div>
+                      <div class="col-6 col-md-2">
+                        <label for="sesiJenisDiv" class="form-label small mb-1">Jenis</label>
+                        <select id="sesiJenisDiv" class="form-select form-select-sm">
+                          <option value="Rapat">Rapat</option>
+                          <option value="Hari-H">Hari-H</option>
+                        </select>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <label for="sesiTanggalDiv" class="form-label small mb-1">Tanggal</label>
+                        <input type="date" id="sesiTanggalDiv" class="form-control form-control-sm" required>
+                      </div>
+                      <div class="col-md-3">
+                        <div class="form-check small mb-1">
+                          <input class="form-check-input" type="checkbox" id="sesiLangsungBukaDiv" checked>
+                          <label class="form-check-label" for="sesiLangsungBukaDiv">Langsung buka absen</label>
+                        </div>
+                        <button type="submit" class="btn btn-sm btn-hima w-100">+ Tambah Sesi</button>
+                      </div>
+                    </form>
+                  </div></div>
+
+                  <div class="card mb-3"><div class="card-body">
+                    <h3 class="h6 card-title mb-2">Daftar Sesi Absensi</h3>
+                    <div class="table-responsive">
+                      <table class="table table-sm table-hover align-middle mb-0 small">
+                        <thead class="table-light"><tr>
+                          <th>Sesi</th><th>Tanggal</th><th>Status</th><th>Kode Absen</th>
+                          <th class="text-center">H / I / A</th><th class="text-end">Aksi</th>
+                        </tr></thead>
+                        <tbody id="tabelSesiDiv"></tbody>
+                      </table>
+                    </div>
+                  </div></div>
+
+                  <div id="cardLembarPresensiDiv" class="card d-none"><div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                      <div>
+                        <h3 class="h6 card-title mb-0" id="judulLembarSesiDiv">Lembar Presensi</h3>
+                        <div class="small text-muted" id="subLembarSesiDiv"></div>
+                      </div>
+                      <div class="d-flex flex-wrap align-items-center gap-2">
+                        <div class="kode-absen-box" id="kotakKodeAbsenDiv">------</div>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSalinKodeDiv">Salin Kode</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="btnKodeBaruDiv">Ganti Kode</button>
+                        <button type="button" class="btn btn-sm btn-outline-success" id="btnSinkronSemuaHimaDiv">+ Semua Anggota HIMA</button>
+                        <button type="button" class="btn btn-sm btn-hima" id="btnSimpanPresensiDiv">Simpan Koreksi</button>
+                      </div>
+                    </div>
+                    <div class="table-responsive table-scroll">
+                      <table class="table table-sm table-hover align-middle mb-0 small">
+                        <thead class="table-light sticky-top"><tr>
+                          <th>NIM</th><th>Nama Anggota</th><th>Sie</th><th>Sumber</th>
+                          <th class="text-center">Status Kehadiran</th><th>Keterangan</th>
+                        </tr></thead>
+                        <tbody id="tabelLembarPresensiDiv"></tbody>
+                      </table>
+                    </div>
+                  </div></div>
+                </div>
+
+                <div class="tab-pane fade" id="sub-panitia-div" role="tabpanel">
+                  <div class="card mb-3"><div class="card-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                      <h3 class="h6 card-title mb-0">Tambahkan Peserta / Panitia</h3>
+                      <div class="d-flex flex-wrap gap-2">
+                        <button type="button" class="btn btn-sm btn-success" id="btnSemuaAnggotaHimaDiv">+ Semua Anggota HIMA</button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSemuaAnggotaDiv">+ Anggota Divisi Ini</button>
+                      </div>
+                    </div>
+                    <form id="formTambahPanitiaDiv" class="row g-2 align-items-end">
+                      <div class="col-md-5">
+                        <label for="panitiaAnggotaDiv" class="form-label small mb-1">Pilih Anggota (tahan Ctrl untuk banyak)</label>
+                        <select id="panitiaAnggotaDiv" class="form-select form-select-sm" multiple size="4" required></select>
+                      </div>
+                      <div class="col-6 col-md-3">
+                        <label for="panitiaSieDiv" class="form-label small mb-1">Sie</label>
+                        <select id="panitiaSieDiv" class="form-select form-select-sm" required></select>
+                      </div>
+                      <div class="col-6 col-md-2">
+                        <label for="panitiaJabatanDiv" class="form-label small mb-1">Jabatan</label>
+                        <select id="panitiaJabatanDiv" class="form-select form-select-sm" required></select>
+                      </div>
+                      <div class="col-md-2">
+                        <button type="submit" class="btn btn-sm btn-hima w-100">+ Tambahkan</button>
+                      </div>
+                    </form>
+                  </div></div>
+
+                  <div class="card"><div class="card-body">
+                    <h3 class="h6 card-title mb-2">Daftar Peserta / Panitia <span class="badge bg-secondary fw-normal" id="badgeJmlPanitiaDiv">0</span></h3>
+                    <div class="table-responsive table-scroll">
+                      <table class="table table-sm table-hover align-middle mb-0 small">
+                        <thead class="table-light sticky-top"><tr>
+                          <th>NIM</th><th>Nama Lengkap</th><th>Divisi</th><th>Sie</th><th>Jabatan</th><th class="text-end">Aksi</th>
+                        </tr></thead>
+                        <tbody id="tabelPanitiaDiv"></tbody>
+                      </table>
+                    </div>
+                  </div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. ABSENSI SAYA ==================== -->
+      <section class="tab-pane fade" id="tab-absen-saya" role="tabpanel">
+        <div class="card mb-4"><div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <h2 class="h5 mb-0">Sesi Absensi Terbuka untuk Saya</h2>
+              <p class="text-muted small mb-0">Masukkan 6 karakter kode absen untuk mencatat kehadiran Anda sendiri.</p>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline-secondary" id="btnSegarkanSaya">Segarkan</button>
+          </div>
+          <div id="wadahSesiSaya" class="row g-3 mt-1">
+            <div class="col-md-6"><div class="border rounded p-3 bg-white"><div class="skeleton-line mb-2" style="height:12px;width:40%"></div><div class="skeleton-line mb-2" style="height:16px;width:78%"></div><div class="skeleton-box" style="height:34px;min-height:34px;width:100%"></div></div></div>
+            <div class="col-md-6"><div class="border rounded p-3 bg-white"><div class="skeleton-line mb-2" style="height:12px;width:36%"></div><div class="skeleton-line mb-2" style="height:16px;width:70%"></div><div class="skeleton-box" style="height:34px;min-height:34px;width:100%"></div></div></div>
+          </div>
+        </div></div>
+
+        <div class="card mb-4"><div class="card-body">
+          <h2 class="h6 card-title">Rekap Kepanitiaan &amp; Klasifikasi Kinerja Saya</h2>
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0 small">
+              <thead class="table-light"><tr>
+                <th>Kegiatan</th><th>Sie &amp; Jabatan</th><th class="text-end">Hadir Rapat</th>
+                <th class="text-end">Hadir Hari-H</th><th class="text-end">Skor</th><th>Status Klasifikasi</th>
+              </tr></thead>
+              <tbody id="tabelKepanitiaanSaya">
+                <tr><td colspan="6" class="py-2"><div class="skeleton-line" style="height:14px;width:90%"></div></td></tr>
+                <tr><td colspan="6" class="py-2"><div class="skeleton-line" style="height:14px;width:78%"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+
+        <div class="card"><div class="card-body">
+          <h2 class="h6 card-title">Riwayat Presensi Saya</h2>
+          <div class="table-responsive">
+            <table class="table table-sm table-hover align-middle mb-0 small">
+              <thead class="table-light"><tr>
+                <th>Tanggal</th><th>Kegiatan</th><th>Sesi</th><th>Jenis</th><th>Status</th><th>Waktu</th>
+              </tr></thead>
+              <tbody id="tabelRiwayatSaya">
+                <tr><td colspan="6" class="py-2"><div class="skeleton-line" style="height:14px;width:88%"></div></td></tr>
+                <tr><td colspan="6" class="py-2"><div class="skeleton-line" style="height:14px;width:74%"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Buat / Edit Acara Divisi -->
+  <div class="modal fade" id="modalAcaraDiv" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="formAcaraDiv">
+          <div class="modal-header py-2">
+            <h2 class="modal-title h6" id="judulModalAcaraDiv">Buat Acara Divisi</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body small">
+            <input type="hidden" id="acaraDivId">
+            <div class="row g-2 mb-2">
+              <div class="col-4">
+                <label for="acaraDivKode" class="form-label mb-1">Kode Acara</label>
+                <input type="text" id="acaraDivKode" class="form-control form-control-sm" maxlength="10" placeholder="mis. RST01" required>
+              </div>
+              <div class="col-8">
+                <label for="acaraDivSkala" class="form-label mb-1">Skala Acara</label>
+                <select id="acaraDivSkala" class="form-select form-select-sm" required></select>
+              </div>
+            </div>
+            <div class="mb-2">
+              <label for="acaraDivNama" class="form-label mb-1">Nama Acara / Kegiatan Divisi</label>
+              <input type="text" id="acaraDivNama" class="form-control form-control-sm" maxlength="100" required>
+            </div>
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label for="acaraDivTanggal" class="form-label mb-1">Tanggal Acara</label>
+                <input type="date" id="acaraDivTanggal" class="form-control form-control-sm" required>
+              </div>
+              <div class="col-6">
+                <label for="acaraDivLokasi" class="form-label mb-1">Lokasi (opsional)</label>
+                <input type="text" id="acaraDivLokasi" class="form-control form-control-sm" maxlength="100" placeholder="mis. Ruang Rapat">
+              </div>
+            </div>
+            <div class="mb-2" id="grupOtomatisDiv">
+              <label for="acaraDivTarget" class="form-label mb-1">Peserta Absensi Acara</label>
+              <select id="acaraDivTarget" class="form-select form-select-sm">
+                <option value="semua" selected>Semua Anggota HIMA (otomatis)</option>
+                <option value="divisi">Hanya Anggota Divisi Ini</option>
+                <option value="kosong">Kosong (pilih manual nanti)</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer py-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-sm btn-hima">Simpan Acara</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Ganti Password -->
+  <div class="modal fade" id="modalPassword" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <div class="modal-content">
+        <form id="formGantiPassword">
+          <div class="modal-header py-2">
+            <h2 class="modal-title h6">Ganti Password</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body small">
+            <div id="galatPassword" class="alert alert-danger py-2 d-none"></div>
+            <div id="suksesPassword" class="alert alert-success py-2 d-none"></div>
+            <div class="mb-2">
+              <label for="pwLama" class="form-label mb-1">Password Lama</label>
+              <input type="password" id="pwLama" class="form-control form-control-sm" required>
+            </div>
+            <div class="mb-2">
+              <label for="pwBaru" class="form-label mb-1">Password Baru (min. 6 karakter)</label>
+              <input type="password" id="pwBaru" class="form-control form-control-sm" minlength="6" required>
+            </div>
+            <div class="mb-1">
+              <label for="pwKonfirmasi" class="form-label mb-1">Ulangi Password Baru</label>
+              <input type="password" id="pwKonfirmasi" class="form-control form-control-sm" minlength="6" required>
+            </div>
+          </div>
+          <div class="modal-footer py-2">
+            <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Tutup</button>
+            <button type="submit" class="btn btn-sm btn-hima">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/common.js"></script>
+  <script src="/ketua.js"></script>
+</body>
+</html>
