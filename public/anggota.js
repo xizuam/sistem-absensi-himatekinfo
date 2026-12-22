@@ -14,7 +14,10 @@
     try {
       const data = await h.api('/api/anggota/beranda');
       const u = data.user || {};
-      document.getElementById('infoPengguna').textContent = `${u.nama_lengkap} (${u.nim})`;
+      const labelUser = `${u.nama_lengkap} (${u.nim})`;
+      document.getElementById('infoPengguna').textContent = labelUser;
+      const mobUser = document.getElementById('infoPenggunaMobile');
+      if (mobUser) mobUser.textContent = labelUser;
       renderSesiTerbuka(data.sesiTerbuka || []);
       renderKepanitiaan(data.kepanitiaan || []);
       renderRiwayat(data.riwayat || []);

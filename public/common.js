@@ -273,7 +273,42 @@
     el._t = setTimeout(() => el.classList.add('d-none'), 6000);
   }
 
+  function pasangNavigasiMobile() {
+    // Tutup menu hamburger otomatis saat tab diklik pada layar HP.
+    const collapseEl = document.querySelector('.navbar-collapse');
+    document.querySelectorAll('.navbar-collapse [data-bs-toggle="tab"]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (collapseEl && collapseEl.classList.contains('show') && window.bootstrap) {
+          window.bootstrap.Collapse.getOrCreateInstance(collapseEl).hide();
+        }
+      });
+    });
+
+    // Sinkronisasi Bottom Navigation Bar (HP) dengan Bootstrap Tab.
+    const bottomBtns = document.querySelectorAll('.mobile-bottom-nav [data-mobile-tab]');
+    if (!bottomBtns.length) return;
+
+    bottomBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.mobileTab;
+        const desktopTrigger = document.querySelector(`.navbar [data-bs-toggle="tab"][data-bs-target="${target}"]`);
+        if (desktopTrigger && window.bootstrap) {
+          window.bootstrap.Tab.getOrCreateInstance(desktopTrigger).show();
+          window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+        }
+      });
+    });
+
+    document.querySelectorAll('.navbar [data-bs-toggle="tab"]').forEach((tabBtn) => {
+      tabBtn.addEventListener('shown.bs.tab', (ev) => {
+        const activeTarget = ev.target.dataset.bsTarget;
+        bottomBtns.forEach((b) => b.classList.toggle('active', b.dataset.mobileTab === activeTarget));
+      });
+    });
+  }
+
   function pasangLogoutDanPassword() {
+    pasangNavigasiMobile();
     const btnLogout = document.getElementById('btnLogout');
     if (btnLogout) {
       btnLogout.addEventListener('click', () => {
