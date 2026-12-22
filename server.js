@@ -8,10 +8,14 @@ const authRoutes = require('./src/routes_auth');
 const adminRoutes = require('./src/routes_admin');
 const ketuaRoutes = require('./src/routes_ketua');
 const anggotaRoutes = require('./src/routes_anggota');
+const { bootstrapDatabase } = require('./src/bootstrap');
 const { refreshDW } = require('./src/etl');
 
 const app = express();
 const PUBLIC_DIR = path.join(__dirname, 'public');
+
+// Penting agar cookie login bekerja di balik reverse proxy HTTPS (Render, Railway, dll).
+app.set('trust proxy', 1);
 
 app.use(express.json({ limit: '1mb' }));
 app.use(session({
@@ -22,9 +26,12 @@ app.use(session({
   cookie: {
     httpOnly: true,
     sameSite: 'lax',
+    secure: 'auto',
     maxAge: 8 * 60 * 60 * 1000, // 8 jam
   },
 }));
+
+app.get('/health', (req, res) => res.json({ ok: true }));
 
 function berandaPeran(u) {
   if (!u) return '/login';
@@ -78,8 +85,18 @@ app.use('/api/anggota', anggotaRoutes);
 app.use('/api', (req, res) => res.status(404).json({ error: 'Endpoint API tidak ditemukan.' }));
 
 const PORT = Number(process.env.PORT) || 3000;
-refreshDW()
-  .then((r) => console.log(`ETL awal Star Schema selesai (${r.fakta} baris fakta).`))
-  .catch((err) => console.warn('ETL awal dilewati (jalankan npm.cmd run db:init bila tabel belum dibuat):', err.message));
+(async () => {
+  try {
+    const boot = await bootstrapDatabase({ kosong: process.env.INIT_EMPTY === 'true', force: false });
+    if (boot.initialized) {
+      console.log(`Database baru diinisialisasi otomatis (${boot.fakta} baris fakta).`);
+    } else {
+      const r = await refreshDW();
+      console.log(`ETL awal Star Schema selesai (${r.fakta} baris fakta).`);
+    }
+  } catch (err) {
+    console.warn('Peringatan inisialisasi/ETL awal:', err.message);
+  }
+})();
 
 app.listen(PORT, () => console.log(`Sistem Analitik DW HIMA berjalan di http://localhost:${PORT}`));

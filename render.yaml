@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: sistem-absensi-himatekinfo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        value: admin123
+      - key: DB_SSL
+        value: "true"
+      - key: INIT_EMPTY
+        value: "false"
+      # Isi salah satu: DATABASE_URL ATAU 5 variabel DB_* di dashboard Render
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
