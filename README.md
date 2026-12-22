@@ -25,31 +25,31 @@ Buka **http://localhost:3000**.
 
 ---
 
-## Cara Deploy Online Gratis (Tanpa Localhost) via GitHub + Render + TiDB Cloud
-Aplikasi sudah dilengkapi **auto-init database** (`src/bootstrap.js`), `trust proxy` untuk HTTPS, dan dukungan **TLS/SSL MySQL Cloud**.
+## Cara Deploy Online Gratis (Tanpa Kartu Kredit) — Vercel + TiDB Cloud
+Aplikasi menggunakan **signed cookie session** (`src/session.js`), **auto-init database** (`src/bootstrap.js`), dan **TLS/SSL MySQL Cloud** sehingga langsung berjalan di Vercel Serverless tanpa kartu kredit.
 
-### 1. Buat Database MySQL Cloud Gratis (TiDB Cloud Serverless)
-1. Daftar gratis di **https://tidbcloud.com** (bisa login dengan GitHub, tanpa kartu kredit).
-2. Buat cluster **Serverless** (pilih region **Singapore** agar cepat dari Indonesia).
-3. Klik **Connect → Connect with: General / Node.js**, lalu klik **Generate Password** dan catat:
-   - `Host` → untuk `DB_HOST`
-   - `Port` (`4000`) → untuk `DB_PORT`
-   - `Username` → untuk `DB_USER`
-   - `Password` → untuk `DB_PASSWORD`
-   - `Database` (`test` atau buat database `dw_hima_kepanitiaan` di SQL Editor TiDB) → untuk `DB_NAME`
+### 1. Database MySQL Cloud Gratis (TiDB Cloud Starter / Serverless)
+1. Daftar gratis di **https://tidbcloud.com** (login dengan GitHub, tanpa kartu kredit).
+2. Klik **Create Resource** → pilih plan **Starter / Serverless (Free)**, region **Singapore (`ap-southeast-1`)**.
+3. Setelah aktif, klik cluster → **Connect → Node.js / General** → klik **Generate Password** dan catat:
+   - `Host` → `DB_HOST`
+   - `Port` (`4000`) → `DB_PORT`
+   - `Username` → `DB_USER`
+   - `Password` → `DB_PASSWORD`
+   - `Database` (`test` atau buat database `dw_hima_kepanitiaan`) → `DB_NAME`
 
-### 2. Deploy Web Service Gratis di Render
-1. Daftar gratis di **https://render.com** menggunakan akun GitHub.
-2. Klik **New + → Web Service** (atau **Blueprint** karena repo ini sudah punya `render.yaml`), lalu pilih repo `sistem-absensi-himatekinfo`.
-3. Pastikan pengaturan:
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-4. Pada tab **Environment**, isi variabel berikut:
-   - `NODE_ENV` = `production`
-   - `SESSION_SECRET` = *(isi teks acak panjang, mis. 32+ karakter)*
-   - `ADMIN_PASSWORD` = `admin123` *(atau password kuat pilihanmu)*
+### 2. Deploy di Vercel (100% Gratis, Tanpa Kartu Kredit)
+1. Push kode terbaru ke GitHub (`git add . && git commit -m "Dukungan deploy Vercel" && git push origin main`).
+2. Buka **https://vercel.com** → login dengan akun **GitHub**.
+3. Klik **Add New… → Project**, lalu **Import** repo **`sistem-absensi-himatekinfo`**.
+4. Biarkan *Framework Preset* = **Other**, lalu buka bagian **Environment Variables** dan tambahkan:
+   - `DB_HOST` = *(Host dari TiDB Cloud)*
+   - `DB_PORT` = `4000`
+   - `DB_NAME` = `test` *(atau nama database yang kamu buat di TiDB)*
+   - `DB_USER` = *(Username dari TiDB Cloud)*
+   - `DB_PASSWORD` = *(Password dari TiDB Cloud)*
    - `DB_SSL` = `true`
-   - `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD` *(sesuai data dari TiDB Cloud / Aiven)*
-   - *(Opsional)* `INIT_EMPTY` = `false` *(isi `true` jika ingin mulai kosong tanpa 18 anggota demo)*
-5. Klik **Deploy Web Service**. Saat server pertama kali menyala pada database kosong, seluruh tabel OLTP + Star Schema + akun `admin` akan **dibuat otomatis** tanpa perlu terminal manual.
-6. Setelah status **Live**, buka link publik `https://<nama-app>.onrender.com` dari laptop atau HP mana saja.
+   - `SESSION_SECRET` = *(teks acak panjang 32+ karakter, mis. hasil acak huruf+angka)*
+   - `ADMIN_PASSWORD` = `admin123` *(atau password Super Admin pilihanmu)*
+   - `INIT_EMPTY` = `false` *(isi `true` jika ingin mulai kosong tanpa 18 anggota demo)*
+5. Klik **Deploy**. Setelah selesai (~30 detik), buka link publik `https://<project>.vercel.app` dari laptop atau HP mana saja. Saat pertama kali dibuka, seluruh tabel OLTP + Star Schema + akun `admin` akan **dibuat otomatis** ke TiDB Cloud.

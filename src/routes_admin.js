@@ -400,7 +400,8 @@ router.get('/kegiatan/:id/sesi', handle(async (req, res) => {
       (SELECT COUNT(*) FROM panitia_kegiatan pk WHERE pk.kegiatan_id = s.kegiatan_id) AS total_panitia
     FROM sesi_absensi s LEFT JOIN presensi p ON p.sesi_id = s.sesi_id
     WHERE s.kegiatan_id = ?
-    GROUP BY s.sesi_id ORDER BY s.tanggal_sesi DESC, s.sesi_id DESC`, [id(req.params.id)]);
+    GROUP BY s.sesi_id, s.kegiatan_id, s.nama_sesi, s.jenis_sesi, s.tanggal_sesi, s.kode_absen, s.status, s.dibuka_pada, s.ditutup_pada
+    ORDER BY s.tanggal_sesi DESC, s.sesi_id DESC`, [id(req.params.id)]);
   res.json(rows);
 }));
 
